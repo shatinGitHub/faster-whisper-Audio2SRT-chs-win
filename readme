@@ -1,0 +1,24 @@
+基于faster-whisper的一个小工具，可以批量将音频、视频的语音转录为SRT字幕。
+
+Nvidia的RTX20-40系显卡（faster-whipser暂不支持50系先看），可以加速转录。CPU转录速度和质量都不友好。
+转录语言种类最好手工选择，自动识别语言种类不太准。
+转录为SRT字幕后，用google这类翻译工具批量翻译，可以大幅度降低手打字幕的工作强度。
+
+有两个版本：
+1、Audio2SRT
+通过调用faster-whisper-xxl.exe实现转录，支持CPU转录，转录速度相对较慢。模型内置tiny、small、large-v2、large-v3-turbo。
+通过网盘分享的文件：Audio2SRT.zip
+链接: https://pan.baidu.com/s/1x5B0zQpDcyQBf55djRUbbQ?pwd=jqdk 提取码: jqdk 
+
+2、Audio2SRT-GPU
+通过faster-whisper的库来实现转录，仅支持GPU转录，需电脑有Nvidia的显卡，并安装CUDA（高于12.8版本）。模型固定为速度较快，质量略差的large-v3-turbo，以获得最快的转录效率。转录25分钟时长的内容，用时一分钟左右。
+通过网盘分享的文件：Audio2SRT_GPU.zip
+链接: https://pan.baidu.com/s/103n87v0ZFZP8vnGDT2jxZA?pwd=h4aw 提取码: h4aw 
+
+附长字幕分割小工具：
+SRTSplitter
+faster-whisper转录之后容易出现长句（转录时候进行长句限制，会严重影响速度）。所以写了一个小工具，对srt字幕文件进行处理，将长字幕分割，增加可用性。
+通过网盘分享的文件：SRTSplitter.zip
+链接: https://pan.baidu.com/s/1vfIrXINn51j5cV_N-HyQ9g?pwd=8692 提取码: 8692 
+
+以上程序均使用Python编写，界面使用PyQT5。都内置模型，解压可用。
